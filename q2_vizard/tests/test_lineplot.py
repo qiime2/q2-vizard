@@ -18,6 +18,7 @@ from selenium.webdriver.support.ui import Select
 from qiime2.plugin.testing import TestPluginBase
 from qiime2 import Metadata
 
+from q2_vizard.tests.test_util import skip_browser_tests_on_linux_arm
 from q2_vizard import lineplot
 
 
@@ -246,6 +247,7 @@ class TestLineplot(TestPluginBase):
                 self._selenium_lineplot_test(driver, **case)
 
     # run selenium checks with a chrome driver
+    @skip_browser_tests_on_linux_arm
     def test_lineplot_chrome(self):
         chrome_options = ChromeOptions()
         chrome_options.add_argument('-headless')
@@ -254,6 +256,7 @@ class TestLineplot(TestPluginBase):
             self._run_browser_checks(driver)
 
     # run selenium checks with a firefox driver
+    @skip_browser_tests_on_linux_arm
     def test_lineplot_firefox(self):
         firefox_options = FirefoxOptions()
         firefox_options.add_argument('-headless')
