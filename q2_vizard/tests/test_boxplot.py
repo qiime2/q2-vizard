@@ -19,6 +19,7 @@ from selenium.webdriver.support.ui import Select
 from qiime2.plugin.testing import TestPluginBase
 from qiime2 import Metadata
 
+from q2_vizard.tests.test_util import skip_browser_tests_on_linux_arm
 from q2_vizard import boxplot
 
 
@@ -439,6 +440,7 @@ class TestBase(TestPluginBase):
                 self._selenium_boxplot_test(driver, **case)
 
     # run selenium tests using a headless chrome driver
+    @skip_browser_tests_on_linux_arm
     def test_boxplot_chrome(self):
         chrome_options = ChromeOptions()
         chrome_options.add_argument('-headless')
@@ -447,6 +449,7 @@ class TestBase(TestPluginBase):
             self._run_browser_checks(driver)
 
     # run selenium tests using a headless firefox driver
+    @skip_browser_tests_on_linux_arm
     def test_boxplot_firefox(self):
         firefox_options = FirefoxOptions()
         firefox_options.add_argument('-headless')

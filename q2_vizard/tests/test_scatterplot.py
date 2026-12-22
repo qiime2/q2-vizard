@@ -19,6 +19,7 @@ from selenium.webdriver.support.ui import Select
 from qiime2 import Metadata
 from qiime2.plugin.testing import TestPluginBase
 
+from q2_vizard.tests.test_util import skip_browser_tests_on_linux_arm
 from q2_vizard.scatterplot import (_scatterplot_prep, scatterplot_2d,
                                    scatterplot_correlation)
 
@@ -356,6 +357,7 @@ class TestScatterplot2D(TestScatterplot):
                     driver, scatterplot_2d, **case)
 
     # run selenium checks with a chrome driver
+    @skip_browser_tests_on_linux_arm
     def test_scatterplot_2d_chrome(self):
         chrome_options = ChromeOptions()
         chrome_options.add_argument('-headless')
@@ -364,6 +366,7 @@ class TestScatterplot2D(TestScatterplot):
             self._run_browser_checks(driver)
 
     # run selenium checks with a firefox driver
+    @skip_browser_tests_on_linux_arm
     def test_scatterplot_2d_firefox(self):
         firefox_options = FirefoxOptions()
         firefox_options.add_argument('-headless')
@@ -512,6 +515,7 @@ class TestScatterplotCorrelation(TestScatterplot):
                 self._selenium_correlation_test(driver, self.md.id_count)
 
     # run selenium checks with a chrome driver
+    @skip_browser_tests_on_linux_arm
     def test_scatterplot_correlation_chrome(self):
         chrome_options = ChromeOptions()
         chrome_options.add_argument('-headless')
@@ -520,6 +524,7 @@ class TestScatterplotCorrelation(TestScatterplot):
             self._run_browser_checks(driver)
 
     # run selenium checks with a firefox driver
+    @skip_browser_tests_on_linux_arm
     def test_scatterplot_correlation_firefox(self):
         firefox_options = FirefoxOptions()
         firefox_options.add_argument('-headless')

@@ -6,12 +6,24 @@
 # The full license is in the file LICENSE, distributed with this software.
 # ----------------------------------------------------------------------------
 
+import platform
+import sys
+import unittest
+
 import pandas as pd
 
 from qiime2.plugin.testing import TestPluginBase
 from qiime2 import Metadata
 
 from .._util import _col_type_validation, _measure_validation
+
+# Selenium does not ship a Selenium Manager binary for Linux ARM64, so it
+# cannot locate a browser driver there; skip the headless browser tests.
+skip_browser_tests_on_linux_arm = unittest.skipIf(
+    sys.platform.startswith('linux')
+    and platform.machine() in ('aarch64', 'arm64'),
+    'Selenium Manager is not available on Linux ARM64'
+)
 
 
 class TestBase(TestPluginBase):

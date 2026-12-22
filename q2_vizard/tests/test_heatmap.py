@@ -19,6 +19,7 @@ from selenium.webdriver.support.ui import Select
 from qiime2 import Metadata
 from qiime2.plugin.testing import TestPluginBase
 
+from q2_vizard.tests.test_util import skip_browser_tests_on_linux_arm
 from q2_vizard.heatmap import heatmap
 
 
@@ -158,6 +159,7 @@ class TestHeatmap(TestPluginBase):
                 self._selenium_heatmap_test(driver, **case)
 
     # run selenium checks with a chrome driver
+    @skip_browser_tests_on_linux_arm
     def test_heatmap_chrome(self):
         chrome_options = ChromeOptions()
         chrome_options.add_argument('-headless')
@@ -166,6 +168,7 @@ class TestHeatmap(TestPluginBase):
             self._run_browser_checks(driver)
 
     # run selenium checks with a firefox driver
+    @skip_browser_tests_on_linux_arm
     def test_heatmap_firefox(self):
         firefox_options = FirefoxOptions()
         firefox_options.add_argument('-headless')
